@@ -1,31 +1,22 @@
-# Whitelist .gitignore — ignore everything, then re-include only the trees we track.
-# Re-includes are SCOPED to specific directories (not global file types), so anything
-# not listed — build/, imgs/, docs/, any stray file or new folder — is ignored by
-# DEFAULT. There is nothing to remember to exclude.
-#
-#   *          ignore everything
-#   !*/        let git descend into subdirectories (required to reach nested files)
-#   !/dir/**   re-include one tracked tree
+# Whitelist .gitignore — ignore every top-level entry, then re-include only what
+# we track. Uses `/*` (root level only, NO `!*/`), so ignored trees like target/
+# are never descended into and cannot leak. To track a new file/dir, add a
+# `!/name` line below; everything else is ignored by default.
 
-# ignore everything
-*
-
-# descend into every directory (so the re-includes below can reach nested files)
-!*/
+# ignore every top-level entry
+/*
 
 # root files we keep
 !/.gitignore
 !/README.md
 !/LICENSE*
 !/CHANGELOG.md
-
-# manifest + pinned deps + tool config (needed to build and lint)
 !/Cargo.toml
 !/Cargo.lock
 !/rustfmt.toml
 
-# the trees we track: the source, docs, skill, and the CI/tooling
-!/src/**
-!/docs/**
-!/skills/**
-!/.github/**
+# trees we track (whole directories)
+!/src/
+!/docs/
+!/skills/
+!/.github/
