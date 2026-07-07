@@ -1,0 +1,31 @@
+# Whitelist .gitignore — ignore everything, then re-include only the trees we track.
+# Re-includes are SCOPED to specific directories (not global file types), so anything
+# not listed — build/, imgs/, docs/, any stray file or new folder — is ignored by
+# DEFAULT. There is nothing to remember to exclude.
+#
+#   *          ignore everything
+#   !*/        let git descend into subdirectories (required to reach nested files)
+#   !/dir/**   re-include one tracked tree
+
+# ignore everything
+*
+
+# descend into every directory (so the re-includes below can reach nested files)
+!*/
+
+# root files we keep
+!/.gitignore
+!/README.md
+!/LICENSE*
+!/CHANGELOG.md
+
+# manifest + pinned deps + tool config (needed to build and lint)
+!/Cargo.toml
+!/Cargo.lock
+!/rustfmt.toml
+
+# the trees we track: the source, docs, skill, and the CI/tooling
+!/src/**
+!/docs/**
+!/skills/**
+!/.github/**
